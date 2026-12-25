@@ -7,6 +7,8 @@ import cors from "cors";
 import db from "./config/database.js";
 import authRoutes from "./routes/authRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
+import companyRoutes from "./routes/companyRoutes.js";
+
 const app = express();
 
 app.use(cors());
@@ -40,4 +42,5 @@ app.get("/api/health", async (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/companies", companyRoutes);
 export default app;
