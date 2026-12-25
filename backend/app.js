@@ -1,8 +1,11 @@
+
 import dotenv from "dotenv";
 dotenv.config();
 
 import express from "express";
 import cors from "cors";
+import db from "./config/database.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -14,5 +17,27 @@ app.get("/", (req, res) => {
         message: "Welcome to CloudHire API!"
     });
 });
+
+app.get("/api/health", async (req, res) => {
+    try {
+        const result = await db.query("SELECT NOW()");
+
+        res.json({
+            status: "success",
+            message: "CloudHire database connected!",
+            databaseTime: result.rows[0].now
+        });
+    } catch (error) {
+        console.error(error.message);
+
+        res.status(500).json({
+            status: "error",
+            message: "Database connection failed"
+        });
+    }
+});
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 export default app;
