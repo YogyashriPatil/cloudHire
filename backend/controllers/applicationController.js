@@ -3,7 +3,7 @@ import db from "../config/database.js";
 // Apply for a job
 export const applyForJob = async (req, res) => {
     try {
-        const { job_id, resume_url } = req.body;
+        const { job_id } = req.body;
 
         if (!job_id) {
             return res.status(400).json({
@@ -24,6 +24,20 @@ export const applyForJob = async (req, res) => {
             });
         }
 
+        const profile = await db.query(
+            `SELECT resume_url
+            FROM job_seeker_profiles
+            WHERE user_id = $1`,
+            [req.user.id]
+        );
+
+        const resume_url = profile.rows[0]?.resume_url;
+
+        if (!resume_url) {
+            return res.status(400).json({
+                message: "Please upload your resume before applying"
+            });
+        }
         // Insert application
         const result = await db.query(
             `INSERT INTO applications
