@@ -12,7 +12,7 @@ import jobRoutes from "./routes/jobRoutes.js";
 import applicationRoutes from "./routes/applicationRoutes.js";
 import resumeRoutes from "./routes/resumeRoutes.js";
 import savedJobRoutes from "./routes/savedJobRoutes.js";
-
+import notificationRoutes from "./routes/notificationRoutes.js";
 const app = express();
 
 app.use(cors());
@@ -50,5 +50,5 @@ app.use("/api/jobs", jobRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api/resumes", resumeRoutes);
 app.use("/api/saved-jobs", savedJobRoutes);
-
+app.use("/api/notifications", notificationRoutes);
 export default app;

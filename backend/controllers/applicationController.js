@@ -154,17 +154,25 @@ export const updateApplicationStatus = async (req, res) => {
         }
 
         const result = await db.query(
-            `UPDATE applications
-             SET status = $1
-             WHERE id = $2
-             AND job_id IN (
-                 SELECT jobs.id
-                 FROM jobs
-                 JOIN companies
-                    ON jobs.company_id = companies.id
-                 WHERE companies.recruiter_id = $3
-             )
-             RETURNING *`,
+            `WITH updated AS (
+                UPDATE applications AS a
+                SET status = $1
+                FROM jobs AS j, companies AS c
+                WHERE a.id = $2
+                AND a.job_id = j.id
+                AND j.company_id = c.id
+                AND c.recruiter_id = $3
+                RETURNING a.*, j.title
+            ),
+            notified AS (
+                INSERT INTO notifications (user_id, message)
+                SELECT seeker_id,
+                    'Your application for ' || title ||
+                    ' is now ' || status
+                FROM updated
+                RETURNING id
+            )
+            SELECT * FROM updated`,
             [status, id, req.user.id]
         );
 
@@ -181,6 +189,7 @@ export const updateApplicationStatus = async (req, res) => {
 
     } catch (error) {
         console.error(error.message);
+
         res.status(500).json({
             message: "Failed to update application status"
         });
