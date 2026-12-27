@@ -2,9 +2,10 @@ import express from "express";
 import {
     createJob,
     getMyJobs,
-    getAllJobs
+    getAllJobs,
+    updateJob,
+    updateJobStatus
 } from "../controllers/jobController.js";
-
 import {
     verifyToken,
     authorizeRole
@@ -27,4 +28,18 @@ router.get(
 );
 // Public job search
 router.get("/", getAllJobs);
+
+router.patch(
+    "/:id",
+    verifyToken,
+    authorizeRole("recruiter"),
+    updateJob
+);
+
+router.patch(
+    "/:id/status",
+    verifyToken,
+    authorizeRole("recruiter"),
+    updateJobStatus
+);
 export default router;

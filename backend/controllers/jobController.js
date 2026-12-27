@@ -140,3 +140,102 @@ export const getAllJobs = async (req, res) => {
         });
     }
 };
+
+
+export const updateJob = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const {
+            title,
+            description,
+            location,
+            salary,
+            skills
+        } = req.body;
+
+        const result = await db.query(
+            `UPDATE jobs AS j
+             SET
+                title = COALESCE($1, j.title),
+                description = COALESCE($2, j.description),
+                location = COALESCE($3, j.location),
+                salary = COALESCE($4, j.salary),
+                skills = COALESCE($5, j.skills)
+             FROM companies AS c
+             WHERE j.id = $6
+             AND j.company_id = c.id
+             AND c.recruiter_id = $7
+             RETURNING j.*`,
+            [
+                title,
+                description,
+                location,
+                salary,
+                skills,
+                id,
+                req.user.id
+            ]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Job not found or unauthorized"
+            });
+        }
+
+        res.json({
+            message: "Job updated successfully",
+            job: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error(error.message);
+
+        res.status(500).json({
+            message: "Failed to update job"
+        });
+    }
+};
+
+export const updateJobStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+
+        if (!["active", "closed"].includes(status)) {
+            return res.status(400).json({
+                message: "Invalid job status"
+            });
+        }
+
+        const result = await db.query(
+            `UPDATE jobs AS j
+             SET status = $1
+             FROM companies AS c
+             WHERE j.id = $2
+             AND j.company_id = c.id
+             AND c.recruiter_id = $3
+             RETURNING j.*`,
+            [status, id, req.user.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Job not found or unauthorized"
+            });
+        }
+
+        res.json({
+            message: "Job status updated successfully",
+            job: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error(error.message);
+
+        res.status(500).json({
+            message: "Failed to update job status"
+        });
+    }
+};
