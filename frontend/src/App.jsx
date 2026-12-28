@@ -9,6 +9,12 @@ import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
 import SeekerDashboard from "./pages/seeker/Dashboard";
+import PublicJobs from "./pages/public/Jobs";
+import SeekerJobs from "./pages/seeker/Jobs";
+
+
+
+
 const Page = ({ title }) => (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
 
@@ -49,7 +55,7 @@ function App() {
 
             <Route
                 path="/jobs"
-                element={<Page title="Find Jobs" />}
+                element={<PublicJobs />}
             />
 
             {/* Authentication */}
@@ -77,7 +83,7 @@ function App() {
 
                     <Route
                         path="/seeker/jobs"
-                        element={<Page title="Find Jobs" />}
+                        element={<SeekerJobs />}
                     />
 
                     <Route
