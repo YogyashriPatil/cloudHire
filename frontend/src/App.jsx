@@ -8,7 +8,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
-
+import SeekerDashboard from "./pages/seeker/Dashboard";
 const Page = ({ title }) => (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
 
@@ -72,7 +72,7 @@ function App() {
 
                     <Route
                         path="/seeker/dashboard"
-                        element={<Page title="Job Seeker Dashboard" />}
+                        element={<SeekerDashboard />}
                     />
 
                     <Route
