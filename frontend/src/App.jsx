@@ -2,6 +2,10 @@ import { Routes, Route, Link } from "react-router-dom";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
 import Home from "./pages/public/Home";
+import Login from "./pages/public/Login";
+import Register from "./pages/public/Register";
+
+
 const Page = ({ title }) => (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-white">
         <h1 className="text-4xl font-bold text-indigo-400">
@@ -25,11 +29,9 @@ function App() {
             <Route path="/" element={<Home />} />
 
             <Route element={<PublicRoute />}>
-                <Route path="/login" element={<Page title="Login" />} />
-                <Route path="/register" element={<Page title="Register" />} />
-                <Route path="/jobs" element={<Page title="Find Jobs" />} />
-            </Route>
-
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+          </Route>
             {/* Job seeker routes */}
             <Route
                 element={
