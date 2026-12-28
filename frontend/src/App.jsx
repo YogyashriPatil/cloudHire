@@ -1,13 +1,31 @@
 import { Routes, Route, Link } from "react-router-dom";
+
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
+
+import DashboardLayout from "./layouts/DashboardLayout";
+
 import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
 
-
 const Page = ({ title }) => (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-white">
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+
+        <h1 className="text-3xl font-bold text-slate-900">
+            {title}
+        </h1>
+
+        <p className="mt-3 text-slate-500">
+            This module is under development.
+        </p>
+
+    </div>
+);
+
+const ErrorPage = ({ title }) => (
+    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 text-white">
+
         <h1 className="text-4xl font-bold text-indigo-400">
             {title}
         </h1>
@@ -18,6 +36,7 @@ const Page = ({ title }) => (
         >
             Back to Home
         </Link>
+
     </div>
 );
 
@@ -25,42 +44,109 @@ function App() {
     return (
         <Routes>
 
-            {/* Public routes */}
+            {/* Public pages */}
             <Route path="/" element={<Home />} />
 
+            <Route
+                path="/jobs"
+                element={<Page title="Find Jobs" />}
+            />
+
+            {/* Authentication */}
             <Route element={<PublicRoute />}>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-          </Route>
-            {/* Job seeker routes */}
+
+                <Route path="/login" element={<Login />} />
+
+                <Route path="/register" element={<Register />} />
+
+            </Route>
+
+            {/* Job seeker portal */}
             <Route
                 element={
                     <ProtectedRoute allowedRoles={["job_seeker"]} />
                 }
             >
-                <Route path="/seeker/dashboard" element={<Page title="Job Seeker Dashboard" />} />
-                <Route path="/seeker/jobs" element={<Page title="Find Jobs" />} />
-                <Route path="/seeker/profile" element={<Page title="My Profile" />} />
-                <Route path="/seeker/applications" element={<Page title="My Applications" />} />
-                <Route path="/seeker/saved-jobs" element={<Page title="Saved Jobs" />} />
-                <Route path="/seeker/notifications" element={<Page title="Notifications" />} />
+
+                <Route element={<DashboardLayout />}>
+
+                    <Route
+                        path="/seeker/dashboard"
+                        element={<Page title="Job Seeker Dashboard" />}
+                    />
+
+                    <Route
+                        path="/seeker/jobs"
+                        element={<Page title="Find Jobs" />}
+                    />
+
+                    <Route
+                        path="/seeker/profile"
+                        element={<Page title="My Profile" />}
+                    />
+
+                    <Route
+                        path="/seeker/applications"
+                        element={<Page title="My Applications" />}
+                    />
+
+                    <Route
+                        path="/seeker/saved-jobs"
+                        element={<Page title="Saved Jobs" />}
+                    />
+
+                    <Route
+                        path="/seeker/notifications"
+                        element={<Page title="Notifications" />}
+                    />
+
+                </Route>
+
             </Route>
 
-            {/* Recruiter routes */}
+            {/* Recruiter portal */}
             <Route
                 element={
                     <ProtectedRoute allowedRoles={["recruiter"]} />
                 }
             >
-                <Route path="/recruiter/dashboard" element={<Page title="Recruiter Dashboard" />} />
-                <Route path="/recruiter/companies" element={<Page title="Companies" />} />
-                <Route path="/recruiter/jobs" element={<Page title="Manage Jobs" />} />
-                <Route path="/recruiter/candidates" element={<Page title="Candidates" />} />
+
+                <Route element={<DashboardLayout />}>
+
+                    <Route
+                        path="/recruiter/dashboard"
+                        element={<Page title="Recruiter Dashboard" />}
+                    />
+
+                    <Route
+                        path="/recruiter/companies"
+                        element={<Page title="My Companies" />}
+                    />
+
+                    <Route
+                        path="/recruiter/jobs"
+                        element={<Page title="Manage Jobs" />}
+                    />
+
+                    <Route
+                        path="/recruiter/candidates"
+                        element={<Page title="Candidates" />}
+                    />
+
+                </Route>
+
             </Route>
 
-            {/* Error routes */}
-            <Route path="/unauthorized" element={<Page title="403 - Unauthorized" />} />
-            <Route path="*" element={<Page title="404 - Page Not Found" />} />
+            {/* Error pages */}
+            <Route
+                path="/unauthorized"
+                element={<ErrorPage title="403 - Unauthorized" />}
+            />
+
+            <Route
+                path="*"
+                element={<ErrorPage title="404 - Page Not Found" />}
+            />
 
         </Routes>
     );
