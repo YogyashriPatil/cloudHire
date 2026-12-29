@@ -11,7 +11,7 @@ import Register from "./pages/public/Register";
 import SeekerDashboard from "./pages/seeker/Dashboard";
 import PublicJobs from "./pages/public/Jobs";
 import SeekerJobs from "./pages/seeker/Jobs";
-
+import SeekerProfile from "./pages/seeker/Profile";
 
 
 
@@ -88,7 +88,7 @@ function App() {
 
                     <Route
                         path="/seeker/profile"
-                        element={<Page title="My Profile" />}
+                        element={<SeekerProfile />}
                     />
 
                     <Route
