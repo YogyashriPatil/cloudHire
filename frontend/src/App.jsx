@@ -15,6 +15,10 @@ import SeekerProfile from "./pages/seeker/Profile";
 import SeekerApplications from "./pages/seeker/Applications";
 import SeekerSavedJobs from "./pages/seeker/SavedJobs";
 import SeekerNotifications from "./pages/seeker/Notifications";
+import RecruiterDashboard from "./pages/recruiter/Dashboard";
+import RecruiterCompanies from "./pages/recruiter/Companies";
+import RecruiterManageJobs from "./pages/recruiter/ManageJobs";
+import RecruiterCandidates from "./pages/recruiter/Candidates";
 
 const Page = ({ title }) => (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
@@ -122,22 +126,22 @@ function App() {
 
                     <Route
                         path="/recruiter/dashboard"
-                        element={<Page title="Recruiter Dashboard" />}
+                        element={<RecruiterDashboard />}
                     />
 
                     <Route
                         path="/recruiter/companies"
-                        element={<Page title="My Companies" />}
+                        element={<RecruiterCompanies />}
                     />
 
                     <Route
                         path="/recruiter/jobs"
-                        element={<Page title="Manage Jobs" />}
+                        element={<RecruiterManageJobs />}
                     />
 
                     <Route
                         path="/recruiter/candidates"
-                        element={<Page title="Candidates" />}
+                        element={<RecruiterCandidates />}
                     />
 
                 </Route>
