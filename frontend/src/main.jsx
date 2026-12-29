@@ -4,16 +4,34 @@ import { BrowserRouter } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import { AuthProvider } from "./context/AuthContext";
+
+import {
+    NotificationProvider
+} from "./context/NotificationContext";
+
 import App from "./App";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
+
     <StrictMode>
+
         <BrowserRouter>
+
             <AuthProvider>
-                <App />
-                <Toaster position="top-right" />
+
+                <NotificationProvider>
+
+                    <App />
+
+                    <Toaster position="top-right" />
+
+                </NotificationProvider>
+
             </AuthProvider>
+
         </BrowserRouter>
+
     </StrictMode>
+
 );

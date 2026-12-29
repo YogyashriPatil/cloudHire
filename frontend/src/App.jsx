@@ -14,7 +14,7 @@ import SeekerJobs from "./pages/seeker/Jobs";
 import SeekerProfile from "./pages/seeker/Profile";
 import SeekerApplications from "./pages/seeker/Applications";
 import SeekerSavedJobs from "./pages/seeker/SavedJobs";
-
+import SeekerNotifications from "./pages/seeker/Notifications";
 
 const Page = ({ title }) => (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
@@ -104,7 +104,7 @@ function App() {
 
                     <Route
                         path="/seeker/notifications"
-                        element={<Page title="Notifications" />}
+                        element={<SeekerNotifications />}
                     />
 
                 </Route>

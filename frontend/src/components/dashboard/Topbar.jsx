@@ -10,12 +10,14 @@ import {
 
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
-
+import {
+    useNotifications
+} from "../../context/NotificationContext";
 const Topbar = ({ onMenuClick }) => {
 
     const { user, logout } = useAuth();
     const navigate = useNavigate();
-
+    const { unreadCount } = useNotifications();
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     const initials = user?.name
@@ -135,14 +137,24 @@ const Topbar = ({ onMenuClick }) => {
                                 {user?.role === "job_seeker" && (
 
                                     <Link
-                                        to="/seeker/profile"
-                                        onClick={() => setDropdownOpen(false)}
-                                        className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-slate-50"
+                                        to="/seeker/notifications"
+                                        aria-label={`Notifications, ${unreadCount} unread`}
+                                        className="relative rounded-xl border border-slate-200 p-3 text-slate-600 transition hover:bg-slate-100"
                                     >
 
-                                        <UserRound size={18} />
+                                        <Bell size={21} />
 
-                                        My Profile
+                                        {unreadCount > 0 && (
+
+                                            <span className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-white bg-red-500 px-1 text-[10px] font-bold text-white">
+
+                                                {unreadCount > 99
+                                                    ? "99+"
+                                                    : unreadCount}
+
+                                            </span>
+
+                                        )}
 
                                     </Link>
 
