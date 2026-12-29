@@ -131,6 +131,14 @@ const JobDetailsModal = ({
                         Application Already Submitted
                     </div>
 
+                ) : job.status === "closed" ? (
+
+                    <div className="rounded-xl bg-amber-50 p-4 text-center font-semibold text-amber-700">
+
+                        This job is no longer accepting applications.
+
+                    </div>
+
                 ) : user?.role === "recruiter" ? (
 
                     <p className="text-center text-sm text-slate-500">

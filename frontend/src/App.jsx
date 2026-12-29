@@ -12,7 +12,8 @@ import SeekerDashboard from "./pages/seeker/Dashboard";
 import PublicJobs from "./pages/public/Jobs";
 import SeekerJobs from "./pages/seeker/Jobs";
 import SeekerProfile from "./pages/seeker/Profile";
-
+import SeekerApplications from "./pages/seeker/Applications";
+import SeekerSavedJobs from "./pages/seeker/SavedJobs";
 
 
 const Page = ({ title }) => (
@@ -93,12 +94,12 @@ function App() {
 
                     <Route
                         path="/seeker/applications"
-                        element={<Page title="My Applications" />}
+                        element={<SeekerApplications />}
                     />
 
                     <Route
                         path="/seeker/saved-jobs"
-                        element={<Page title="Saved Jobs" />}
+                        element={<SeekerSavedJobs />}
                     />
 
                     <Route
